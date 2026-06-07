@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friends Day Surprise ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{background:linear-gradient(135deg,#ff9a9e,#fad0c4);min-height:100vh;overflow-x:hidden;text-align:center;color:#333}
+.container{padding:30px;max-width:1000px;margin:auto}
+.card{background:rgba(255,255,255,.95);padding:25px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.15);margin-top:25px}
+h1,h2{color:#ff2f6d}
+.timer{font-size:2rem;font-weight:bold;margin:20px}
+button{padding:14px 28px;border:none;border-radius:30px;background:#ff2f6d;color:#fff;cursor:pointer;margin:8px}
+.hidden{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:15px}
+.gallery img{width:100%;height:220px;object-fit:cover;border-radius:15px}
+.heart,.balloon,.confetti{position:fixed;pointer-events:none}
+.heart{animation:floatUp 6s linear forwards}
+.balloon{font-size:50px;animation:balloonMove 8s linear forwards}
+.confetti{animation:confettiFall 5s linear forwards}
+@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-100vh);opacity:0}}
+@keyframes balloonMove{from{transform:translateY(100vh)}to{transform:translateY(-120vh)}}
+@keyframes confettiFall{from{transform:translateY(-100px)}to{transform:translateY(110vh)}}
+#typewriter{white-space:pre-wrap;line-height:1.8;padding:15px}
+</style>
+</head>
+<body>
+<audio id="music" loop>
+<source src="music1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+<h1>🌸 Best Friends Day Surprise 🌸</h1>
+
+<div class="card">
+<div id="lockScreen">
+<h2>🔒 A Special Surprise Is Waiting...</h2>
+<div id="countdown" class="timer"></div>
+<p>Wait until the timer ends ❤️</p>
+</div>
+
+<div id="unlockScreen" class="hidden">
+<h2>💖 Your Surprise Is Ready 💖</h2>
+<button onclick="openSurprise()">OPEN THE SURPRISE</button>
+</div>
+</div>
+
+<div id="mainContent" class="hidden">
+
+<div class="card">
+<h2>💌 A Message For You</h2>
+<div id="typewriter"></div>
+</div>
+
+<div class="card">
+<h2>📸 Our Memories</h2>
+<p>These are some of your memories and Best pics all of time as i dont have any of us together so</p>
+<div class="gallery">
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+</div>
+</div>
+
+<div class="card">
+<h2>🌹 Why You're Amazing</h2>
+<button onclick="document.getElementById('reasons').classList.toggle('hidden')">Show Reasons</button>
+<div id="reasons" class="hidden">
+<p>❤️ You always support me.</p><br>
+<p>❤️ You make every day brighter.</p><br>
+<p>❤️ You listen when nobody else does.</p><br>
+<p>❤️ You are truly one of a kind.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>💖 One Important Question 💖</h2>
+<p style="margin:15px">Will you stay my best friend forever? 🥺❤️</p>
+<button onclick="yesClicked()">YES, FOREVER ❤️</button>
+<button id="noBtn" onmouseover="moveNoButton()">NO 😅</button>
+<div id="friendResult" style="display:none;margin-top:20px"></div>
+</div>
+
+<div class="card">
+<h2>🎁 Final Surprise</h2>
+<button onclick="finalSurprise()">CLICK FOR FINAL SURPRISE</button>
+</div>
+
+</div>
+</div>
+
+<script>
+const unlockDate=new Date("June 8, 2026 00:00:00").getTime();
+const countdown=document.getElementById("countdown");
+const timer=setInterval(()=>{
+let d=unlockDate-Date.now();
+if(d<0){
+clearInterval(timer);
+lockScreen.style.display='none';
+unlockScreen.classList.remove('hidden');
+return;
+}
+countdown.innerHTML=Math.floor(d/86400000)+"d "+Math.floor(d%86400000/3600000)+"h "+Math.floor(d%3600000/60000)+"m "+Math.floor(d%60000/1000)+"s";
+},1000);
+
+function openSurprise(){
+mainContent.classList.remove('hidden');
+music.play().catch(()=>{});
+launchHearts();launchBalloons();launchConfetti();typeWriter();
+}
+
+function typeWriter(){
+const text=`Dear Best Friend ❤️
+
+Thank you for every laugh, every memory, every conversation and every moment of support.
+
+Life is brighter because of you.
+Like we first me at none of us know we will get this far and become so important in each others life
+I havent expected even for once than a person like u will be mine and will do whatever its meant to be 
+You are just a best person in my life i cant afford to loose
+you waited 2 years for me i wasnt even confident about me that i am good person for whon anyone would wait
+but u changed that perspective now i am the most confident person because i know someone(you) would be always be on my side 
+whenever I need you 
+I just wanna thank you for making my life special and Making me the most confident daring loving and special self of my own 
+Thanks for everything.
+Happy Best Friends Day 🌸
+
+❤️ Forever Grateful For You ❤️`;
+let i=0;
+const box=document.getElementById('typewriter');
+box.innerHTML='';
+(function t(){if(i<text.length){box.innerHTML+=text[i++];setTimeout(t,35)}})();
+}
+
+function launchHearts(){
+for(let i=0;i<60;i++){
+let e=document.createElement('div');
+e.className='heart';e.innerHTML='❤️';
+e.style.left=Math.random()*100+'vw';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),6000);
+}
+}
+function launchBalloons(){
+for(let i=0;i<25;i++){
+let e=document.createElement('div');
+e.className='balloon';e.innerHTML='🎈';
+e.style.left=Math.random()*100+'vw';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+}
+}
+function launchConfetti(){
+const a=['🎉','🎊','✨','💖'];
+for(let i=0;i<80;i++){
+let e=document.createElement('div');
+e.className='confetti';e.innerHTML=a[Math.floor(Math.random()*a.length)];
+e.style.left=Math.random()*100+'vw';
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),5000);
+}
+}
+function moveNoButton(){
+const b=document.getElementById('noBtn');
+b.style.position='fixed';
+b.style.left=Math.random()*(window.innerWidth-120)+'px';
+b.style.top=Math.random()*(window.innerHeight-80)+'px';
+}
+function yesClicked(){
+launchHearts();launchBalloons();launchConfetti();
+friendResult.style.display='block';
+friendResult.innerHTML='<h2>🎉 FOREVER BEST FRIENDS 🎉</h2><p>Thank you for all the memories, laughs and support. ❤️</p>';
+}
+function finalSurprise(){
+launchHearts();launchBalloons();launchConfetti();
+alert("💖 Happy Best Friends Day 💖\n\nThank you for being such an amazing friend.\n❤️ Forever Best Friends ❤️");
+}
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';h.innerHTML='💕';h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},1200);
+</script>
+</body>
+</html>
